@@ -19,13 +19,51 @@
 </head>
 
 <body>
-    <div class="start-screen">
+    <div class="start-screen animate-open-login" id="start-screen">
         <header class="header">
             <h1>Пуск</h1>
-            <div class="user-profile">
-                <span>leenzery</span>
-                <div class="avatar">
-                    <img src="https://github.com/leenzerydev.png" alt="Avatar" />
+            <div class="user-profile-wrap" id="profile-menu-wrap">
+                <button type="button" class="user-profile" id="profile-menu-btn" aria-haspopup="true"
+                    aria-expanded="false">
+                    <span class="user-profile-text">
+                        <span class="user-profile-name">leenzery</span>
+                        <span class="user-profile-role">dev</span>
+                    </span>
+                    <div class="avatar">
+                        <img src="https://github.com/leenzerydev.png" alt="Avatar" />
+                    </div>
+                </button>
+                <div class="profile-menu" id="profile-menu" role="menu">
+                    <div class="profile-menu-section">
+                        <span class="profile-menu-label">Стиль плиток</span>
+                    </div>
+                    <button type="button" class="profile-menu-item active" data-tile-style="acrylic" role="menuitem">
+                        <span>Акрил (Win10)</span>
+                        <span class="profile-menu-check">&#10003;</span>
+                    </button>
+                    <button type="button" class="profile-menu-item" data-tile-style="flat" role="menuitem">
+                        <span>Классический Win8</span>
+                        <span class="profile-menu-check">&#10003;</span>
+                    </button>
+                    <div class="profile-menu-divider"></div>
+                    <div class="profile-menu-section">
+                        <span class="profile-menu-label">Фон стартового экрана</span>
+                        <div class="bg-swatches">
+                            <button type="button" class="bg-swatch bg-swatch-gif active" data-bg-mode="gif"
+                                title="Гиф (по умолчанию)" aria-label="Гиф"></button>
+                            <button type="button" class="bg-swatch bg-swatch-win8" data-bg-mode="win8"
+                                title="Win8 Синий" aria-label="Win8 Синий"></button>
+                            <button type="button" class="bg-swatch bg-swatch-plum" data-bg-mode="plum"
+                                title="Фиолетовый" aria-label="Фиолетовый"></button>
+                            <button type="button" class="bg-swatch bg-swatch-dark" data-bg-mode="dark"
+                                title="Угольный" aria-label="Угольный"></button>
+                        </div>
+                        <span class="bg-swatch-caption" id="bg-swatch-caption">Гиф (по умолчанию)</span>
+                    </div>
+                    <div class="profile-menu-divider"></div>
+                    <a href="retro.html" class="profile-menu-item" role="menuitem">
+                        <span>OldWeb версия</span>
+                    </a>
                 </div>
             </div>
         </header>
@@ -48,6 +86,29 @@
                         </div>
                         <div class="tile-label">Профиль</div>
                     </div>
+                    <div class="tile tile-double tile-orange" id="clock-tile">
+                        <div class="tile-content">
+                            <div class="clock-info">
+                                <div class="clock-row">
+                                    <span class="clock-time" id="clock-time">--:--</span>
+                                    <span class="clock-tz">UTC+5</span>
+                                </div>
+                                <span class="clock-date" id="clock-date">Загрузка...</span>
+                            </div>
+                        </div>
+                        <div class="tile-label">Моё время</div>
+                        <div class="tile-status" id="clock-status">Локальное время</div>
+                    </div>
+                    <button type="button" class="tile tile-double tile-mauve" id="setup-tile">
+                        <div class="tile-content">
+                            <div class="project-tile-body">
+                                <span class="project-tile-title">Железяки и сетап</span>
+                                <span class="project-tile-desc">Surface Laptop Studio · Pixel 9 · Lumia · Pixel 5</span>
+                            </div>
+                        </div>
+                        <div class="tile-label">Девайсы</div>
+                        <div class="tile-status">Открыть</div>
+                    </button>
                 </div>
             </section>
 
@@ -102,15 +163,42 @@
             <section class="tile-group">
                 <h2 class="group-title">Проекты</h2>
                 <div class="tile-grid">
-                    <a href="https://github.com/leenzerydev" class="tile tile-double tile-steel">
+                    <a href="https://github.com/leenzerydev" class="tile tile-double tile-steel" id="gh-tile">
                         <div class="tile-content">
-                            <div class="tile-icon">
+                            <div class="tile-icon" id="gh-fallback">
                                 <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg"
                                     alt="github logo" />
                             </div>
+                            <div class="gh-viewport" id="gh-live" style="display: none">
+                                <div class="gh-slides" id="gh-slides">
+                                    <div class="gh-slide gh-activity">
+                                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg"
+                                            alt="" class="gh-mark" />
+                                        <div class="gh-meta">
+                                            <span class="gh-kicker" id="gh-kicker">Последний коммит</span>
+                                            <span class="gh-repo" id="gh-repo"></span>
+                                            <span class="gh-summary" id="gh-summary"></span>
+                                        </div>
+                                    </div>
+                                    <div class="gh-slide gh-stats" id="gh-stats-slide">
+                                        <div class="gh-stat">
+                                            <span class="gh-stat-value" id="gh-repos">—</span>
+                                            <span class="gh-stat-label">репо</span>
+                                        </div>
+                                        <div class="gh-stat">
+                                            <span class="gh-stat-value" id="gh-stars">—</span>
+                                            <span class="gh-stat-label">звёзд</span>
+                                        </div>
+                                        <div class="gh-stat">
+                                            <span class="gh-stat-value" id="gh-followers">—</span>
+                                            <span class="gh-stat-label">подписч.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="tile-label">GitHub</div>
                         </div>
-                        <div class="tile-status">Мои репозитории</div>
+                        <div class="tile-status" id="gh-status">Мои репозитории</div>
                     </a>
                     <a href="https://soullylands.ch" class="tile tile-single tile-mauve">
                         <div class="tile-content">
@@ -132,20 +220,26 @@
                         </div>
                         <div class="tile-status">Contributor</div>
                     </a>
-                    <div class="tile tile-single tile-green">
+                    <a href="https://lystudios.github.io/OpenVkNetApi/" class="tile tile-double tile-green">
                         <div class="tile-content">
-                            <div class="tile-icon"></div>
-                            <div class="tile-label">OpenVkNetApi</div>
+                            <div class="project-tile-body">
+                                <span class="project-tile-title">OpenVkNetApi</span>
+                                <span class="project-tile-desc">C# / .NET библиотека для OpenVK API</span>
+                            </div>
                         </div>
-                        <div class="tile-status">Soon</div>
-                    </div>
-                    <div class="tile tile-single tile-steel">
+                        <div class="tile-label">NuGet · .NET Standard</div>
+                        <div class="tile-status">Документация</div>
+                    </a>
+                    <button type="button" class="tile tile-double tile-cobalt" id="lp-tile">
                         <div class="tile-content">
-                            <div class="tile-icon"></div>
-                            <div class="tile-label">Velora</div>
+                            <div class="project-tile-body">
+                                <span class="project-tile-title">LearningPlatform</span>
+                                <span class="project-tile-desc">LMS для корпоративного обучения · .NET 10, Vue 3, ML.NET</span>
+                            </div>
                         </div>
-                        <div class="tile-status">Soon</div>
-                    </div>
+                        <div class="tile-label">Дипломный проект</div>
+                        <div class="tile-status">Демо и README</div>
+                    </button>
                 </div>
             </section>
 
@@ -200,13 +294,240 @@
                         </div>
                         <div class="tile-label">ekyloff</div>
                     </a>
-                    </a>
                     <a href="javascript:void(0)" class="tile tile-single tile-green" onclick="copyBannerCode()">
                         <div class="tile-banner-wrapper">
                             <img src="banner-tipa.gif" alt="My Banner" width="88" height="31" />
                         </div>
                         <div class="tile-label">Мой баннер</div>
                     </a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="metro-window" id="lp-window" role="dialog" aria-modal="true" aria-labelledby="lp-win-title"
+        aria-hidden="true">
+        <div class="core-titlebar">
+            <div class="core-titlebar-left">
+                <span class="core-app-icon" aria-hidden="true">LP</span>
+            </div>
+            <div class="core-titlebar-title">LearningPlatform — Демо и README</div>
+            <div class="core-titlebar-controls">
+                <button type="button" class="core-caption-btn" id="lp-reload-btn" title="Обновить демо"
+                    aria-label="Обновить демо">
+                    <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                        <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9L10.2 5.8H14V2l-1.3 1.3A7 7 0 1 0 15 8h-1.5z" fill="#ffffff" />
+                    </svg>
+                </button>
+                <a href="https://learning.leenzery.dev" target="_blank" rel="noopener noreferrer"
+                    class="core-caption-btn" title="Открыть демо в новой вкладке"
+                    aria-label="Открыть демо в новой вкладке">
+                    <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true">
+                        <path d="M9 2h5v5h-1.5V4.6L7.3 9.8 6.2 8.7l5.2-5.2H9V2zM3 4h4v1.5H4.5v6h6V9H12v4H3V4z" fill="#ffffff" />
+                    </svg>
+                </a>
+                <button type="button" class="core-caption-btn core-close-btn" id="lp-caption-close-btn"
+                    title="Закрыть (Esc)" aria-label="Закрыть окно">
+                    <svg viewBox="105 282 815 815" width="10" height="10" aria-hidden="true">
+                        <path d="M104.25,975L390.25,689L104.25,403L225.25,281.5L511.25,567.5L797.75,281.5L919.25,402.5L632.75,689L919.25,975.5L797.75,1096.5L511.25,810.5L225.25,1096.5Z" fill="#ffffff" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="metro-win-bar">
+            <div class="metro-win-left">
+                <button type="button" class="metro-back-btn" id="lp-close-btn" aria-label="Назад на экран Пуск"
+                    title="Назад (Esc)">
+                    <svg class="metro-back-svg" viewBox="2.5 7 15 15" aria-hidden="true">
+                        <path class="metro-back-circle" d="m 16.650391,14.580078 c 0,-0.898437 -0.172528,-1.746419 -0.517579,-2.543945 C 15.78776,11.238607 15.317383,10.541992 14.72168,9.946289 14.125977,9.350586 13.430989,8.878581 12.636719,8.530273 11.842447,8.181967 10.996094,8.007812 10.097656,8.007812 9.505208,8.007812 8.930664,8.087565 8.374023,8.24707 7.817383,8.406576 7.294922,8.629559 6.806641,8.916016 6.318359,9.202475 5.872396,9.545898 5.46875,9.946289 5.065104,10.34668 4.720052,10.791016 4.433594,11.279297 c -0.286459,0.488281 -0.50944,1.010742 -0.668946,1.567383 -0.159505,0.55664 -0.239257,1.13444 -0.239257,1.733398 0,0.598959 0.079752,1.176758 0.239257,1.733399 0.159506,0.55664 0.382487,1.077474 0.668946,1.5625 0.286458,0.485025 0.629883,0.927734 1.030273,1.328125 0.400391,0.40039 0.844727,0.743814 1.333008,1.030273 0.488281,0.286459 1.010742,0.507813 1.567383,0.664063 0.55664,0.15625 1.134439,0.234374 1.733398,0.234374 0.598958,0 1.176758,-0.07812 1.733399,-0.234374 0.55664,-0.15625 1.077473,-0.377604 1.5625,-0.664063 0.485025,-0.286459 0.927734,-0.628256 1.328125,-1.025391 0.40039,-0.397134 0.743814,-0.839843 1.030273,-1.328125 0.286457,-0.488281 0.507813,-1.010742 0.664063,-1.567382 0.15625,-0.556641 0.234375,-1.13444 0.234375,-1.733399 z" />
+                        <path class="metro-back-arrow" d="m 14.199219,14.550818 v 0.0293 l -3.056641,3.203125 H 8.916016 l 2.34375,-2.392578 H 6.181641 v -1.650391 h 5.078125 l -2.34375,-2.382812 h 2.226562 z" />
+                    </svg>
+                </button>
+                <div class="metro-win-titles">
+                    <span class="metro-win-title" id="lp-win-title">LearningPlatform</span>
+                    <span class="metro-win-sub">Дипломный проект · .NET 10, Vue 3, ML.NET</span>
+                </div>
+            </div>
+            <div class="metro-win-tabs" id="lp-mobile-tabs">
+                <button type="button" class="metro-win-tab active" data-lp-tab="demo">Демо</button>
+                <button type="button" class="metro-win-tab" data-lp-tab="readme">README</button>
+            </div>
+            <div class="metro-win-actions">
+                <a href="https://learning.leenzery.dev" target="_blank" rel="noopener noreferrer"
+                    class="metro-win-btn">Открыть демо</a>
+                <a href="https://github.com/LeenzeryDev/LearningPlatform" target="_blank" rel="noopener noreferrer"
+                    class="metro-win-btn">GitHub</a>
+            </div>
+        </div>
+        <div class="metro-split" id="lp-split" data-mobile-tab="demo">
+            <div class="metro-pane metro-pane-demo">
+                <div class="metro-pane-bar">
+                    <span class="metro-pane-label">
+                        <span class="metro-live-dot"></span>
+                        <span>learning.leenzery.dev</span>
+                    </span>
+                    <div class="metro-creds">
+                        <span>Демо-вход:</span>
+                        <button type="button" class="metro-cred-chip" data-copy="admin@learningplatform.local"
+                            title="Скопировать email">admin@learningplatform.local</button>
+                        <button type="button" class="metro-cred-chip" data-copy="Admin123!"
+                            title="Скопировать пароль">Admin123!</button>
+                    </div>
+                </div>
+                <div class="metro-frame-wrap">
+                    <div class="metro-frame-loader" id="lp-frame-loader">Загрузка демо learning.leenzery.dev...</div>
+                    <iframe class="metro-demo-frame" id="lp-demo-frame" title="LearningPlatform Live Demo"
+                        loading="lazy"></iframe>
+                </div>
+            </div>
+            <div class="core-separator" id="lp-separator" role="separator" aria-orientation="vertical"
+                title="Перетащите для изменения пропорций (двойной клик — 50/50)">
+                <span class="core-separator-dot"></span>
+                <span class="core-separator-dot"></span>
+                <span class="core-separator-dot"></span>
+            </div>
+            <div class="metro-pane metro-pane-readme">
+                <div class="metro-pane-bar">
+                    <span class="metro-pane-label">README.md</span>
+                    <span>LeenzeryDev/LearningPlatform</span>
+                </div>
+                <div class="metro-readme-scroll" id="lp-readme-body">
+                    <p>Загрузка README с GitHub...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="metro-window" id="setup-window" role="dialog" aria-modal="true" aria-labelledby="setup-win-title"
+        aria-hidden="true">
+        <div class="core-titlebar">
+            <div class="core-titlebar-left">
+                <span class="core-app-icon core-app-icon-setup" aria-hidden="true">HW</span>
+            </div>
+            <div class="core-titlebar-title">Железяки и сетап</div>
+            <div class="core-titlebar-controls">
+                <button type="button" class="core-caption-btn core-close-btn" id="setup-caption-close-btn"
+                    title="Закрыть (Esc)" aria-label="Закрыть окно">
+                    <svg viewBox="105 282 815 815" width="10" height="10" aria-hidden="true">
+                        <path d="M104.25,975L390.25,689L104.25,403L225.25,281.5L511.25,567.5L797.75,281.5L919.25,402.5L632.75,689L919.25,975.5L797.75,1096.5L511.25,810.5L225.25,1096.5Z" fill="#ffffff" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="metro-hub-header">
+            <button type="button" class="metro-back-btn" id="setup-close-btn" aria-label="Назад на экран Пуск"
+                title="Назад (Esc)">
+                <svg class="metro-back-svg" viewBox="2.5 7 15 15" aria-hidden="true">
+                    <path class="metro-back-circle" d="m 16.650391,14.580078 c 0,-0.898437 -0.172528,-1.746419 -0.517579,-2.543945 C 15.78776,11.238607 15.317383,10.541992 14.72168,9.946289 14.125977,9.350586 13.430989,8.878581 12.636719,8.530273 11.842447,8.181967 10.996094,8.007812 10.097656,8.007812 9.505208,8.007812 8.930664,8.087565 8.374023,8.24707 7.817383,8.406576 7.294922,8.629559 6.806641,8.916016 6.318359,9.202475 5.872396,9.545898 5.46875,9.946289 5.065104,10.34668 4.720052,10.791016 4.433594,11.279297 c -0.286459,0.488281 -0.50944,1.010742 -0.668946,1.567383 -0.159505,0.55664 -0.239257,1.13444 -0.239257,1.733398 0,0.598959 0.079752,1.176758 0.239257,1.733399 0.159506,0.55664 0.382487,1.077474 0.668946,1.5625 0.286458,0.485025 0.629883,0.927734 1.030273,1.328125 0.400391,0.40039 0.844727,0.743814 1.333008,1.030273 0.488281,0.286459 1.010742,0.507813 1.567383,0.664063 0.55664,0.15625 1.134439,0.234374 1.733398,0.234374 0.598958,0 1.176758,-0.07812 1.733399,-0.234374 0.55664,-0.15625 1.077473,-0.377604 1.5625,-0.664063 0.485025,-0.286459 0.927734,-0.628256 1.328125,-1.025391 0.40039,-0.397134 0.743814,-0.839843 1.030273,-1.328125 0.286457,-0.488281 0.507813,-1.010742 0.664063,-1.567382 0.15625,-0.556641 0.234375,-1.13444 0.234375,-1.733399 z" />
+                    <path class="metro-back-arrow" d="m 14.199219,14.550818 v 0.0293 l -3.056641,3.203125 H 8.916016 l 2.34375,-2.392578 H 6.181641 v -1.650391 h 5.078125 l -2.34375,-2.382812 h 2.226562 z" />
+                </svg>
+            </button>
+            <span class="metro-hub-title" id="setup-win-title">Железяки</span>
+        </div>
+        <div class="metro-hub-panorama" id="setup-panorama">
+            <section class="hub-section">
+                <h3 class="hub-section-title">Основное</h3>
+                <div class="hub-main-grid">
+                    <div class="hub-tile hub-tile-hero hub-tile-hero-img tile-teal">
+                        <span class="hub-tile-name">Surface Laptop Studio</span>
+                        <div class="hub-tile-spec-list">
+                            <span>Intel Core i7-11370H (4 ядра / 8 потоков)</span>
+                            <span>NVIDIA RTX 3050 Ti Laptop (4 ГБ GDDR6)</span>
+                            <span>32 ГБ LPDDR4x · 1 ТБ NVMe SSD</span>
+                            <span>14.4&Prime; PixelSense 2400&times;1600 · 120 Гц</span>
+                        </div>
+                        <span class="hub-tile-label">Основной ноутбук</span>
+                        <img src="assets/surface-laptop-studio.png" alt="Microsoft Surface Laptop Studio"
+                            class="hub-tile-img hub-tile-img-hero" loading="lazy" />
+                    </div>
+                    <div class="hub-tile hub-tile-with-phone tile-green">
+                        <span class="hub-tile-name">Pixel 9</span>
+                        <span class="hub-tile-sub">256 ГБ · зелёненький</span>
+                        <span class="hub-tile-label">Основной телефон</span>
+                        <img src="assets/pixel-9-wintergreen.png" alt="Google Pixel 9 Wintergreen"
+                            class="hub-tile-img hub-tile-img-phone" loading="lazy" />
+                    </div>
+                    <div class="hub-tile tile-orange">
+                        <span class="hub-tile-name">Домашний ПК</span>
+                        <span class="hub-tile-sub">i3-8100 · GTX 1050 · 16 ГБ · 512 ГБ SSD</span>
+                        <span class="hub-tile-label">Пылится дома</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="hub-section">
+                <h3 class="hub-section-title">Периферия</h3>
+                <div class="hub-periph-stack">
+                    <div class="hub-tile hub-tile-with-img tile-blue">
+                        <span class="hub-tile-name">Surface Headphones 2</span>
+                        <span class="hub-tile-sub">Беспроводные накладные наушники</span>
+                        <span class="hub-tile-label">Аудио</span>
+                        <img src="assets/surface-headphones-2.png" alt="Microsoft Surface Headphones 2"
+                            class="hub-tile-img" loading="lazy" />
+                    </div>
+                    <div class="hub-tile hub-tile-with-img tile-green">
+                        <span class="hub-tile-name">Xbox One Controller</span>
+                        <span class="hub-tile-sub">Белый геймпад от Xbox One</span>
+                        <span class="hub-tile-label">Геймпад</span>
+                        <img src="assets/xbox-one-controller.png" alt="Белый геймпад Xbox One"
+                            class="hub-tile-img hub-tile-img-controller" loading="lazy" />
+                    </div>
+                </div>
+            </section>
+
+            <section class="hub-section">
+                <h3 class="hub-section-title">Ретро и полка</h3>
+                <div class="hub-listview">
+                    <div class="hub-list-item">
+                        <div class="hub-list-icon tile-blue">
+                            <img src="assets/lumia-950.png" alt="Microsoft Lumia 950" loading="lazy" />
+                        </div>
+                        <div class="hub-list-text">
+                            <span class="hub-list-title">Microsoft Lumia 950</span>
+                            <span class="hub-list-desc">Флагман на Windows 10 Mobile</span>
+                        </div>
+                    </div>
+                    <div class="hub-list-item">
+                        <div class="hub-list-icon tile-node">
+                            <img src="assets/lumia-640.png" alt="Microsoft Lumia 640" loading="lazy" />
+                        </div>
+                        <div class="hub-list-text">
+                            <span class="hub-list-title">Microsoft Lumia 640</span>
+                            <span class="hub-list-desc">Windows Phone / Windows 10 Mobile</span>
+                        </div>
+                    </div>
+                    <div class="hub-list-item">
+                        <div class="hub-list-icon tile-mauve">
+                            <img src="assets/lumia-430.png" alt="Microsoft Lumia 430" loading="lazy" />
+                        </div>
+                        <div class="hub-list-text">
+                            <span class="hub-list-title">Microsoft Lumia 430</span>
+                            <span class="hub-list-desc">Компактная бюджетка · пылится на полке</span>
+                        </div>
+                    </div>
+                    <div class="hub-list-item">
+                        <div class="hub-list-icon tile-green">
+                            <img src="assets/pixel-5.png" alt="Google Pixel 5" loading="lazy" />
+                        </div>
+                        <div class="hub-list-text">
+                            <span class="hub-list-title">Google Pixel 5</span>
+                            <span class="hub-list-desc">Компактный Just Black · на полке</span>
+                        </div>
+                    </div>
+                    <div class="hub-list-item">
+                        <div class="hub-list-icon tile-teal">SE</div>
+                        <div class="hub-list-text">
+                            <span class="hub-list-title">iPhone SE</span>
+                            <span class="hub-list-desc">16 ГБ · классический компакт</span>
+                        </div>
+                    </div>
+                    <div class="hub-list-item">
+                        <div class="hub-list-icon tile-orange">iPad</div>
+                        <div class="hub-list-text">
+                            <span class="hub-list-title">Старый iPad</span>
+                            <span class="hub-list-desc">Винтажный планшет на полке</span>
+                        </div>
+                    </div>
                 </div>
             </section>
         </div>
@@ -252,6 +573,150 @@
         updateLastFM();
         setInterval(updateLastFM, 30000);
 
+        const GH_PROXY_URL = "https://leenzery-dev.vercel.app/api/github";
+        const ghState = {
+            showingStats: false,
+            hasStats: false,
+            paused: false,
+            timerStarted: false,
+            activityStatus: "Мои репозитории",
+            statsStatus: "@LeenzeryDev",
+        };
+
+        function formatRelativeTime(isoDate) {
+            if (!isoDate) return "";
+            const ts = Date.parse(isoDate);
+            if (Number.isNaN(ts)) return "";
+
+            const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+            if (diffSec < 60) return "только что";
+            const diffMin = Math.floor(diffSec / 60);
+            if (diffMin < 60) return `${diffMin} мин назад`;
+            const diffHour = Math.floor(diffMin / 60);
+            if (diffHour < 24) return `${diffHour} ч назад`;
+            const diffDay = Math.floor(diffHour / 24);
+            if (diffDay < 30) return `${diffDay} дн. назад`;
+
+            return new Date(ts).toLocaleDateString("ru-RU", {
+                day: "numeric",
+                month: "short",
+            });
+        }
+
+        function getGhKicker(type) {
+            const labels = {
+                commit: "Последний коммит",
+                release: "Последний релиз",
+                pr: "Pull Request",
+                create: "Новая активность",
+                issue: "Issue",
+            };
+            return labels[type] || "Активность";
+        }
+
+        function syncGhSlide() {
+            const elSlides = document.getElementById("gh-slides");
+            const elStatus = document.getElementById("gh-status");
+            if (!elSlides) return;
+
+            const showStats = ghState.hasStats && ghState.showingStats;
+            elSlides.classList.toggle("show-stats", showStats);
+            if (elStatus) {
+                elStatus.textContent = showStats
+                    ? ghState.statsStatus
+                    : ghState.activityStatus;
+            }
+        }
+
+        function initGhSlider() {
+            if (ghState.timerStarted) return;
+            ghState.timerStarted = true;
+
+            const elTile = document.getElementById("gh-tile");
+            if (elTile) {
+                elTile.addEventListener("mouseenter", () => {
+                    ghState.paused = true;
+                });
+                elTile.addEventListener("mouseleave", () => {
+                    ghState.paused = false;
+                });
+            }
+
+            const prefersReducedMotion =
+                window.matchMedia &&
+                window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            if (!prefersReducedMotion) {
+                setInterval(() => {
+                    if (!ghState.hasStats || ghState.paused) return;
+                    ghState.showingStats = !ghState.showingStats;
+                    syncGhSlide();
+                }, 6500);
+            }
+        }
+
+        async function updateGitHub() {
+            try {
+                const response = await fetch(GH_PROXY_URL);
+                if (!response.ok) return;
+                const data = await response.json();
+                if (!data || data.error) return;
+
+                const elFallback = document.getElementById("gh-fallback");
+                const elLive = document.getElementById("gh-live");
+                const elKicker = document.getElementById("gh-kicker");
+                const elRepo = document.getElementById("gh-repo");
+                const elSummary = document.getElementById("gh-summary");
+                const elRepos = document.getElementById("gh-repos");
+                const elStars = document.getElementById("gh-stars");
+                const elFollowers = document.getElementById("gh-followers");
+                const elStatsSlide = document.getElementById("gh-stats-slide");
+
+                const hasActivity = Boolean(data.activity && data.activity.repo);
+                const hasStats =
+                    data.repos !== null &&
+                    data.stars !== null &&
+                    data.followers !== null;
+
+                if (!hasActivity && !hasStats) return;
+
+                if (hasActivity) {
+                    if (elKicker) elKicker.textContent = getGhKicker(data.activity.type);
+                    if (elRepo) elRepo.textContent = data.activity.repo;
+                    if (elSummary) elSummary.textContent = data.activity.summary || "";
+                    ghState.activityStatus =
+                        formatRelativeTime(data.activity.date) || "Последнее обновление";
+                }
+
+                ghState.hasStats = hasStats;
+                if (hasStats) {
+                    if (elRepos) elRepos.textContent = String(data.repos);
+                    if (elStars) elStars.textContent = String(data.stars);
+                    if (elFollowers) elFollowers.textContent = String(data.followers);
+                    if (elStatsSlide) elStatsSlide.style.display = "";
+                    ghState.statsStatus = `@${data.login || "LeenzeryDev"}`;
+                } else if (elStatsSlide) {
+                    elStatsSlide.style.display = "none";
+                    ghState.showingStats = false;
+                }
+
+                if (!hasActivity && hasStats) {
+                    ghState.showingStats = true;
+                }
+
+                if (elFallback) elFallback.style.display = "none";
+                if (elLive) elLive.style.display = "block";
+
+                syncGhSlide();
+                initGhSlider();
+            } catch (e) {
+                console.error("GH Proxy Error:", e);
+            }
+        }
+
+        updateGitHub();
+        setInterval(updateGitHub, 300000);
+
         function calculateAge(birthDate) {
             const diff = Date.now() - birthDate.getTime();
             const ageDate = new Date(diff);
@@ -264,6 +729,58 @@
             ageDisplay.textContent = calculateAge(birthDate);
         }
 
+        const AUTHOR_UTC_OFFSET_HOURS = 5;
+        const RU_DAYS = [
+            "воскресенье",
+            "понедельник",
+            "вторник",
+            "среда",
+            "четверг",
+            "пятница",
+            "суббота",
+        ];
+        const RU_MONTHS = [
+            "января",
+            "февраля",
+            "марта",
+            "апреля",
+            "мая",
+            "июня",
+            "июля",
+            "августа",
+            "сентября",
+            "октября",
+            "ноября",
+            "декабря",
+        ];
+
+        function getDayPhaseStatus(hour) {
+            if (hour >= 1 && hour < 8) return "Скорее всего сплю";
+            if (hour >= 8 && hour < 12) return "Утро";
+            if (hour >= 12 && hour < 18) return "День";
+            if (hour >= 18 && hour < 23) return "Вечер";
+            return "Поздний вечер";
+        }
+
+        function updateClockTile() {
+            const local = new Date(Date.now() + AUTHOR_UTC_OFFSET_HOURS * 3600000);
+            const hh = String(local.getUTCHours()).padStart(2, "0");
+            const mm = String(local.getUTCMinutes()).padStart(2, "0");
+            const dayName = RU_DAYS[local.getUTCDay()];
+            const dateStr = `${dayName}, ${local.getUTCDate()} ${RU_MONTHS[local.getUTCMonth()]}`;
+            const statusStr = getDayPhaseStatus(local.getUTCHours());
+
+            const elTime = document.getElementById("clock-time");
+            const elDate = document.getElementById("clock-date");
+            const elStatus = document.getElementById("clock-status");
+            if (elTime) elTime.textContent = `${hh}:${mm}`;
+            if (elDate) elDate.textContent = dateStr;
+            if (elStatus) elStatus.textContent = statusStr;
+        }
+
+        updateClockTile();
+        setInterval(updateClockTile, 10000);
+
         function copyBannerCode() {
             const code = '<a href="https://leenzery.dev/" target="_blank"><img src="https://leenzery.dev/banner-tipa.gif" alt="Leenzery"></a>';
             navigator.clipboard.writeText(code).then(() => {
@@ -272,11 +789,634 @@
         }
 
 
-        const container = document.querySelector(".groups-container");
-        container.addEventListener("wheel", (e) => {
-            if (window.innerWidth > 600) {
+        function attachHorizontalWheel(el, minWidth) {
+            if (!el) return;
+            el.addEventListener(
+                "wheel",
+                (e) => {
+                    if (e.ctrlKey || window.innerWidth <= minWidth) return;
+                    if (el.scrollWidth <= el.clientWidth) return;
+                    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+                    if (e.deltaY !== 0) {
+                        e.preventDefault();
+                        const scale =
+                            e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? el.clientWidth : 1;
+                        el.scrollLeft += e.deltaY * scale;
+                    }
+                },
+                { passive: false },
+            );
+        }
+
+        attachHorizontalWheel(document.querySelector(".groups-container"), 600);
+
+        const profileWrap = document.getElementById("profile-menu-wrap");
+        const profileBtn = document.getElementById("profile-menu-btn");
+        const profileMenu = document.getElementById("profile-menu");
+        const BG_CLASSES = ["bg-win8", "bg-plum", "bg-dark"];
+
+        function applyTileStyle(style) {
+            const mode = style === "flat" ? "flat" : "acrylic";
+            document.body.classList.toggle("metro-flat", mode === "flat");
+            document.querySelectorAll("[data-tile-style]").forEach((btn) => {
+                btn.classList.toggle("active", btn.dataset.tileStyle === mode);
+            });
+            try {
+                localStorage.setItem("metro_tile_style", mode);
+            } catch (e) { }
+        }
+
+        const BG_LABELS = {
+            gif: "Гиф (по умолчанию)",
+            win8: "Win8 Синий",
+            plum: "Фиолетовый",
+            dark: "Угольный",
+        };
+        const bgCaption = document.getElementById("bg-swatch-caption");
+
+        function applyBgMode(mode) {
+            const valid = ["gif", "win8", "plum", "dark"].includes(mode) ? mode : "gif";
+            BG_CLASSES.forEach((cls) => document.body.classList.remove(cls));
+            if (valid !== "gif") {
+                document.body.classList.add(`bg-${valid}`);
+            }
+            document.querySelectorAll("[data-bg-mode]").forEach((btn) => {
+                btn.classList.toggle("active", btn.dataset.bgMode === valid);
+            });
+            if (bgCaption) {
+                bgCaption.textContent = BG_LABELS[valid] || "";
+            }
+            try {
+                localStorage.setItem("metro_bg_mode", valid);
+            } catch (e) { }
+        }
+
+        function setProfileMenuOpen(isOpen) {
+            if (!profileMenu || !profileBtn) return;
+            profileMenu.classList.toggle("open", isOpen);
+            profileBtn.setAttribute("aria-expanded", String(isOpen));
+        }
+
+        try {
+            applyTileStyle(localStorage.getItem("metro_tile_style") || "acrylic");
+            applyBgMode(localStorage.getItem("metro_bg_mode") || "gif");
+        } catch (e) { }
+
+        if (profileBtn) {
+            profileBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                setProfileMenuOpen(!profileMenu.classList.contains("open"));
+            });
+        }
+
+        document.querySelectorAll("[data-tile-style]").forEach((btn) => {
+            btn.addEventListener("click", () => applyTileStyle(btn.dataset.tileStyle));
+        });
+
+        document.querySelectorAll("[data-bg-mode]").forEach((btn) => {
+            btn.addEventListener("click", () => applyBgMode(btn.dataset.bgMode));
+        });
+
+        document.addEventListener("click", (e) => {
+            if (profileWrap && !profileWrap.contains(e.target)) {
+                setProfileMenuOpen(false);
+            }
+        });
+
+        const LP_DEMO_URL = "https://learning.leenzery.dev";
+        const LP_REPO_BASE = "https://github.com/LeenzeryDev/LearningPlatform";
+        const LP_README_URL = "https://raw.githubusercontent.com/LeenzeryDev/LearningPlatform/HEAD/README.md";
+
+        const lpTile = document.getElementById("lp-tile");
+        const lpWindow = document.getElementById("lp-window");
+        const lpCloseBtn = document.getElementById("lp-close-btn");
+        const lpReloadBtn = document.getElementById("lp-reload-btn");
+        const lpFrame = document.getElementById("lp-demo-frame");
+        const lpLoader = document.getElementById("lp-frame-loader");
+        const lpReadmeBody = document.getElementById("lp-readme-body");
+        const lpSplit = document.getElementById("lp-split");
+
+        let lpFrameLoaded = false;
+        let lpReadmeLoaded = false;
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function sanitizeUrl(rawUrl) {
+            const trimmed = rawUrl.trim();
+            if (/^https?:\/\//i.test(trimmed)) return trimmed;
+            if (/^[a-zA-Z0-9._/\-]+$/.test(trimmed)) {
+                return `${LP_REPO_BASE}/blob/HEAD/${trimmed.replace(/^\.?\//, "")}`;
+            }
+            return "";
+        }
+
+        function renderInlineMd(text) {
+            const codeTokens = [];
+            let out = text.replace(/`([^`]+)`/g, (_, code) => {
+                const idx = codeTokens.length;
+                codeTokens.push(`<code>${escapeHtml(code)}</code>`);
+                return `\u0000CODE${idx}\u0000`;
+            });
+
+            out = escapeHtml(out);
+
+            out = out.replace(
+                /\[!\[([^\]]*)\]\(([^)]+)\)\]\(([^)]+)\)/g,
+                (_, alt, imgUrl, href) => {
+                    const safeImg = sanitizeUrl(imgUrl);
+                    const safeHref = sanitizeUrl(href);
+                    if (!safeImg || !safeHref) return alt;
+                    return `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(safeImg)}" alt="${alt}" /></a>`;
+                },
+            );
+
+            out = out.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, imgUrl) => {
+                const safeImg = sanitizeUrl(imgUrl);
+                if (!safeImg) return alt;
+                return `<img src="${escapeHtml(safeImg)}" alt="${alt}" />`;
+            });
+
+            out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+                const safeHref = sanitizeUrl(href);
+                if (!safeHref) return label;
+                return `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+            });
+
+            out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+            out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+
+            return out.replace(/\u0000CODE(\d+)\u0000/g, (_, idx) => codeTokens[Number(idx)] || "");
+        }
+
+        function renderMarkdown(md) {
+            const lines = String(md).replace(/\r\n/g, "\n").split("\n");
+            const out = [];
+            let i = 0;
+
+            while (i < lines.length) {
+                const line = lines[i];
+
+                if (/^\s*```/.test(line)) {
+                    const codeLines = [];
+                    i++;
+                    while (i < lines.length && !/^\s*```/.test(lines[i])) {
+                        codeLines.push(lines[i]);
+                        i++;
+                    }
+                    i++;
+                    out.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
+                    continue;
+                }
+
+                if (/^\s*$/.test(line)) {
+                    i++;
+                    continue;
+                }
+
+                if (/^\s*([-*_])\1{2,}\s*$/.test(line)) {
+                    out.push("<hr />");
+                    i++;
+                    continue;
+                }
+
+                const heading = line.match(/^(#{1,3})\s+(.*)$/);
+                if (heading) {
+                    const level = heading[1].length;
+                    out.push(`<h${level}>${renderInlineMd(heading[2])}</h${level}>`);
+                    i++;
+                    continue;
+                }
+
+                if (/^\s*>\s?/.test(line)) {
+                    const quoteLines = [];
+                    while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
+                        quoteLines.push(lines[i].replace(/^\s*>\s?/, ""));
+                        i++;
+                    }
+                    out.push(`<blockquote>${renderInlineMd(quoteLines.join(" "))}</blockquote>`);
+                    continue;
+                }
+
+                if (
+                    line.includes("|") &&
+                    i + 1 < lines.length &&
+                    /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(lines[i + 1])
+                ) {
+                    const parseRow = (row) =>
+                        row
+                            .trim()
+                            .replace(/^\|/, "")
+                            .replace(/\|$/, "")
+                            .split("|")
+                            .map((c) => c.trim());
+                    const headers = parseRow(line);
+                    i += 2;
+                    const bodyRows = [];
+                    while (i < lines.length && lines[i].includes("|") && !/^\s*$/.test(lines[i])) {
+                        bodyRows.push(parseRow(lines[i]));
+                        i++;
+                    }
+                    const thead = `<thead><tr>${headers.map((h) => `<th>${renderInlineMd(h)}</th>`).join("")}</tr></thead>`;
+                    const tbody = `<tbody>${bodyRows.map((r) => `<tr>${r.map((c) => `<td>${renderInlineMd(c)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+                    out.push(`<table>${thead}${tbody}</table>`);
+                    continue;
+                }
+
+                if (/^\s*[-*]\s+/.test(line)) {
+                    const items = [];
+                    while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+                        items.push(lines[i].replace(/^\s*[-*]\s+/, ""));
+                        i++;
+                    }
+                    out.push(`<ul>${items.map((it) => `<li>${renderInlineMd(it)}</li>`).join("")}</ul>`);
+                    continue;
+                }
+
+                if (/^\s*\d+\.\s+/.test(line)) {
+                    const items = [];
+                    while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+                        items.push(lines[i].replace(/^\s*\d+\.\s+/, ""));
+                        i++;
+                    }
+                    out.push(`<ol>${items.map((it) => `<li>${renderInlineMd(it)}</li>`).join("")}</ol>`);
+                    continue;
+                }
+
+                const para = [];
+                while (
+                    i < lines.length &&
+                    !/^\s*$/.test(lines[i]) &&
+                    !/^\s*(#{1,3}\s|```|>\s?|[-*]\s|\d+\.\s|([-*_])\2{2,}\s*$)/.test(lines[i])
+                ) {
+                    para.push(lines[i].trim());
+                    i++;
+                }
+                if (para.length) {
+                    out.push(`<p>${renderInlineMd(para.join(" "))}</p>`);
+                } else {
+                    i++;
+                }
+            }
+
+            return out.join("\n");
+        }
+
+        async function loadLpReadme() {
+            if (lpReadmeLoaded || !lpReadmeBody) return;
+            try {
+                const res = await fetch(LP_README_URL);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const md = await res.text();
+                lpReadmeBody.innerHTML = renderMarkdown(md);
+                lpReadmeLoaded = true;
+            } catch (e) {
+                console.error("README Load Error:", e);
+                lpReadmeBody.innerHTML =
+                    `<h1>Learning Platform</h1>` +
+                    `<p>Не удалось загрузить README с GitHub напрямую.</p>` +
+                    `<p><a href="${LP_REPO_BASE}" target="_blank" rel="noopener noreferrer">Открыть репозиторий на GitHub &rarr;</a></p>`;
+            }
+        }
+
+        const startScreen = document.getElementById("start-screen");
+        const reducedMotionQuery =
+            window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        function prefersReducedMotion() {
+            return Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+        }
+
+        document.querySelectorAll(".tile-group").forEach((group, idx) => {
+            group.style.setProperty("--col-idx", String(idx));
+        });
+
+        if (startScreen) {
+            if (prefersReducedMotion()) {
+                startScreen.classList.remove("animate-open-login");
+            } else {
+                setTimeout(() => {
+                    startScreen.classList.remove("animate-open-login");
+                }, 1150);
+            }
+        }
+
+        if (!prefersReducedMotion()) {
+            document.querySelectorAll(".tile").forEach((tile) => {
+                const resetTilt = () => {
+                    tile.classList.remove("is-tilting");
+                    tile.style.transform = "";
+                    tile.style.transformOrigin = "";
+                };
+
+                tile.addEventListener("pointerdown", (e) => {
+                    if (e.button && e.button !== 0) return;
+                    const rect = tile.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+                    const rx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                    const ry = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+
+                    tile.classList.add("is-tilting");
+                    if (Math.abs(rx) < 0.32 && Math.abs(ry) < 0.32) {
+                        tile.style.transformOrigin = "center center";
+                        tile.style.transform = "scale3d(0.96, 0.96, 0.96)";
+                    } else if (Math.abs(rx) >= Math.abs(ry)) {
+                        tile.style.transformOrigin = rx < 0 ? "right center" : "left center";
+                        tile.style.transform = `perspective(900px) rotateY(${rx < 0 ? -9 : 9}deg) scale3d(0.985, 0.985, 0.985)`;
+                    } else {
+                        tile.style.transformOrigin = ry < 0 ? "center bottom" : "center top";
+                        tile.style.transform = `perspective(900px) rotateX(${ry < 0 ? 9 : -9}deg) scale3d(0.985, 0.985, 0.985)`;
+                    }
+                });
+
+                tile.addEventListener("pointerup", resetTilt);
+                tile.addEventListener("pointerleave", resetTilt);
+                tile.addEventListener("pointercancel", resetTilt);
+            });
+        }
+
+        function makeCubicBezier(p1x, p1y, p2x, p2y) {
+            const cx = 3 * p1x;
+            const bx = 3 * (p2x - p1x) - cx;
+            const ax = 1 - cx - bx;
+            const cy = 3 * p1y;
+            const by = 3 * (p2y - p1y) - cy;
+            const ay = 1 - cy - by;
+            const sampleX = (t) => ((ax * t + bx) * t + cx) * t;
+            const sampleY = (t) => ((ay * t + by) * t + cy) * t;
+            const sampleDX = (t) => (3 * ax * t + 2 * bx) * t + cx;
+
+            return (x) => {
+                if (x <= 0) return 0;
+                if (x >= 1) return 1;
+                let t = x;
+                for (let iter = 0; iter < 6; iter++) {
+                    const dx = sampleX(t) - x;
+                    const slope = sampleDX(t);
+                    if (Math.abs(dx) < 1e-5 || Math.abs(slope) < 1e-6) break;
+                    t -= dx / slope;
+                }
+                return sampleY(Math.min(1, Math.max(0, t)));
+            };
+        }
+
+        const EASE_APPLAUNCH_FASTIN = makeCubicBezier(0.17, 0.55, 0.3, 0.95);
+        const EASE_APPLAUNCH_DRIFT = makeCubicBezier(0.41, 0.52, 0.0, 0.94);
+        const EASE_APPLAUNCH_SCALE = makeCubicBezier(0.42, 0.47, 0.3, 0.95);
+        const EASE_APPLAUNCH_ROTATE = makeCubicBezier(0.18, 0.7, 0.6, 1.0);
+
+        let appAnimating = false;
+        let activeMetroApp = null;
+
+        function lerp(a, b, t) {
+            return a + (b - a) * t;
+        }
+
+        function createLaunchImposter(w, h, cfg) {
+            const el = document.createElement("div");
+            el.className = "core-imposter";
+            el.style.width = `${w}px`;
+            el.style.height = `${h}px`;
+            el.innerHTML =
+                `<div class="core-imposter-front" style="background: ${cfg.frontGradient}">` +
+                `<span class="core-imposter-front-title">${escapeHtml(cfg.title)}</span>` +
+                `</div>` +
+                `<div class="core-imposter-back" style="background: ${cfg.backColor}">` +
+                `<div class="core-splash-glyph">${escapeHtml(cfg.glyph)}</div>` +
+                `<div class="core-splash-title">${escapeHtml(cfg.title)}</div>` +
+                `<div class="core-splash-dots"><span></span><span></span><span></span><span></span><span></span></div>` +
+                `</div>`;
+            return el;
+        }
+
+        function showAppWindowNow(app) {
+            app.win.classList.remove("closing");
+            app.win.classList.add("open");
+            app.win.setAttribute("aria-hidden", "false");
+            activeMetroApp = app;
+            if (app.closeBtn) app.closeBtn.focus();
+        }
+
+        function openMetroApp(app) {
+            if (!app.win || appAnimating || activeMetroApp) return;
+            setProfileMenuOpen(false);
+            document.body.style.overflow = "hidden";
+
+            if (app.onOpen) app.onOpen();
+
+            if (prefersReducedMotion() || !app.tile) {
+                showAppWindowNow(app);
+                return;
+            }
+
+            appAnimating = true;
+            const rect = app.tile.getBoundingClientRect();
+            const targetW = window.innerWidth;
+            const targetH = window.innerHeight;
+            const initialX = rect.left - targetW / 2 + rect.width / 2;
+            const initialY = rect.top - targetH / 2 + rect.height / 2;
+            const initialScaleX = rect.width / targetW;
+            const initialScaleY = rect.height / targetH;
+
+            const imposter = createLaunchImposter(targetW, targetH, app);
+            imposter.style.transform =
+                `perspective(4000px) translate3d(${initialX}px, ${initialY}px, 0px) scale(${initialScaleX}, ${initialScaleY}) rotate3d(0, 1, 0, 0deg)`;
+            document.body.appendChild(imposter);
+
+            if (startScreen) {
+                startScreen.classList.remove("animate-open-login", "animate-open");
+                startScreen.classList.add("animate-close");
+            }
+
+            const durationMs = 640;
+            const startTime = performance.now();
+
+            function step(now) {
+                const t = Math.min(1, (now - startTime) / durationMs);
+                const x = lerp(initialX, 0, EASE_APPLAUNCH_FASTIN(Math.min(1, t / 0.972)));
+                const y = lerp(initialY, 0, EASE_APPLAUNCH_DRIFT(Math.min(1, t / 0.972)));
+                const sx = lerp(initialScaleX, 1, EASE_APPLAUNCH_SCALE(Math.min(1, t / 0.947)));
+                const sy = lerp(initialScaleY, 1, EASE_APPLAUNCH_SCALE(Math.min(1, t / 0.947)));
+                const angle = lerp(0, 180, EASE_APPLAUNCH_ROTATE(t));
+
+                imposter.style.transform =
+                    `perspective(4000px) translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0px) scale(${sx.toFixed(4)}, ${sy.toFixed(4)}) rotate3d(0, 1, 0, ${angle.toFixed(2)}deg)`;
+
+                if (t < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    showAppWindowNow(app);
+                    imposter.classList.add("fading");
+                    setTimeout(() => {
+                        if (imposter.parentNode) imposter.parentNode.removeChild(imposter);
+                        appAnimating = false;
+                    }, 190);
+                }
+            }
+
+            requestAnimationFrame(step);
+        }
+
+        function closeMetroApp() {
+            if (!activeMetroApp || appAnimating) return;
+            const app = activeMetroApp;
+
+            if (prefersReducedMotion()) {
+                app.win.classList.remove("open", "closing");
+                app.win.setAttribute("aria-hidden", "true");
+                document.body.style.overflow = "";
+                activeMetroApp = null;
+                if (startScreen) startScreen.classList.remove("animate-close");
+                if (app.tile) app.tile.focus();
+                return;
+            }
+
+            appAnimating = true;
+            app.win.classList.remove("open");
+            app.win.classList.add("closing");
+
+            if (startScreen) {
+                startScreen.classList.remove("animate-close", "animate-open-login");
+                void startScreen.offsetWidth;
+                startScreen.classList.add("animate-open");
+            }
+
+            setTimeout(() => {
+                app.win.classList.remove("closing");
+                app.win.setAttribute("aria-hidden", "true");
+                document.body.style.overflow = "";
+                activeMetroApp = null;
+                appAnimating = false;
+                if (app.tile) app.tile.focus();
+                if (startScreen) {
+                    setTimeout(() => startScreen.classList.remove("animate-open"), 520);
+                }
+            }, 175);
+        }
+
+        const lpApp = {
+            tile: lpTile,
+            win: lpWindow,
+            closeBtn: lpCloseBtn,
+            glyph: "LP",
+            title: "LearningPlatform",
+            frontGradient: "linear-gradient(to right, #0078d7, #0086f1)",
+            backColor: "#0078d7",
+            onOpen: () => {
+                if (!lpFrameLoaded && lpFrame) {
+                    lpFrameLoaded = true;
+                    if (lpLoader) lpLoader.style.display = "flex";
+                    lpFrame.src = LP_DEMO_URL;
+                }
+                loadLpReadme();
+            },
+        };
+
+        const setupTile = document.getElementById("setup-tile");
+        const setupWindow = document.getElementById("setup-window");
+        const setupCloseBtn = document.getElementById("setup-close-btn");
+        const setupCaptionCloseBtn = document.getElementById("setup-caption-close-btn");
+        const setupApp = {
+            tile: setupTile,
+            win: setupWindow,
+            closeBtn: setupCloseBtn,
+            glyph: "HW",
+            title: "Железяки и сетап",
+            frontGradient: "linear-gradient(to right, #5133ab, #5a39bf)",
+            backColor: "#5133ab",
+        };
+
+        if (lpFrame) {
+            lpFrame.addEventListener("load", () => {
+                if (lpLoader) lpLoader.style.display = "none";
+            });
+        }
+
+        if (lpTile) lpTile.addEventListener("click", () => openMetroApp(lpApp));
+        if (lpCloseBtn) lpCloseBtn.addEventListener("click", closeMetroApp);
+        const lpCaptionCloseBtn = document.getElementById("lp-caption-close-btn");
+        if (lpCaptionCloseBtn) lpCaptionCloseBtn.addEventListener("click", closeMetroApp);
+
+        if (setupTile) setupTile.addEventListener("click", () => openMetroApp(setupApp));
+        if (setupCloseBtn) setupCloseBtn.addEventListener("click", closeMetroApp);
+        if (setupCaptionCloseBtn) setupCaptionCloseBtn.addEventListener("click", closeMetroApp);
+
+        attachHorizontalWheel(document.getElementById("setup-panorama"), 820);
+
+        const lpSeparator = document.getElementById("lp-separator");
+        if (lpSeparator && lpSplit) {
+            let dragging = false;
+
+            const onMove = (e) => {
+                if (!dragging) return;
+                const rect = lpSplit.getBoundingClientRect();
+                if (!rect.width) return;
+                const pct = ((e.clientX - rect.left) / rect.width) * 100;
+                const clamped = Math.min(75, Math.max(25, pct));
+                lpSplit.style.setProperty("--lp-split", `${clamped.toFixed(1)}%`);
+            };
+
+            const onUp = () => {
+                if (!dragging) return;
+                dragging = false;
+                lpSplit.classList.remove("is-resizing");
+                window.removeEventListener("pointermove", onMove);
+                window.removeEventListener("pointerup", onUp);
+            };
+
+            lpSeparator.addEventListener("pointerdown", (e) => {
                 e.preventDefault();
-                container.scrollLeft += e.deltaY;
+                dragging = true;
+                lpSplit.classList.add("is-resizing");
+                window.addEventListener("pointermove", onMove);
+                window.addEventListener("pointerup", onUp);
+            });
+
+            lpSeparator.addEventListener("dblclick", () => {
+                lpSplit.style.setProperty("--lp-split", "50%");
+            });
+        }
+
+        if (lpReloadBtn && lpFrame) {
+            lpReloadBtn.addEventListener("click", () => {
+                if (lpLoader) lpLoader.style.display = "flex";
+                lpFrame.src = LP_DEMO_URL;
+            });
+        }
+
+        document.querySelectorAll("[data-lp-tab]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const tab = btn.dataset.lpTab;
+                if (lpSplit) lpSplit.dataset.mobileTab = tab;
+                document.querySelectorAll("[data-lp-tab]").forEach((b) => {
+                    b.classList.toggle("active", b.dataset.lpTab === tab);
+                });
+            });
+        });
+
+        document.querySelectorAll("[data-copy]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const val = btn.dataset.copy;
+                if (!val || !navigator.clipboard) return;
+                navigator.clipboard.writeText(val).then(() => {
+                    const prev = btn.textContent;
+                    btn.textContent = "Скопировано!";
+                    setTimeout(() => {
+                        btn.textContent = prev;
+                    }, 1200);
+                });
+            });
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                setProfileMenuOpen(false);
+                closeMetroApp();
             }
         });
     </script>
