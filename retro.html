@@ -3,234 +3,334 @@
 
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Leenzery - OldWeb Version</title>
+    <title>leenzery</title>
     <link rel="stylesheet" type="text/css" href="retro.css">
 </head>
 
 <body>
-    <div class="bg-stretch-container">
-        <img class="bg-stretch-image" src="https://i.pinimg.com/originals/ba/e0/b1/bae0b111491f38f225962f347ef50248.gif"
-            alt="">
-    </div>
+    <table class="topbar" cellpadding="0" cellspacing="0">
+        <tr>
+            <td width="65%" class="topbar-pink">&nbsp;</td>
+            <td width="35%" class="topbar-orange">&nbsp;</td>
+        </tr>
+    </table>
 
-    <div class="start-screen">
-        <div class="header">
-            <h1 class="header-title">Пуск</h1>
-            <div class="user-profile">
-                <span class="user-name">leenzery</span>
-                <div class="avatar">
-                    <img src="https://github.com/leenzerydev.png" alt="Avatar" width="40" height="40">
-                </div>
-            </div>
-            <div class="clear"></div>
-        </div>
+    <table class="shell" align="center" cellpadding="0" cellspacing="0">
+        <tr>
+            <td>
+                <table class="header" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td>
+                            <h1 class="brand">leenzery<span class="brand-dot">.</span>dev</h1>
+                        </td>
+                        <td class="nav">
+                            <a href="#profile" class="nav-active">профиль</a>
+                            <a href="#projects">проекты</a>
+                            <a href="#setup">железяки</a>
+                            <a href="#social">связь</a>
+                            <a href="index.html" class="nav-modern">metro &rarr;</a>
+                        </td>
+                    </tr>
+                </table>
 
-        <div class="groups-container">
-            <div class="tile-group">
-                <h2 class="group-title">Профиль</h2>
-                <div class="tile-grid">
-                    <div class="tile tile-large tile-teal">
-                        <img src="https://github.com/leenzerydev.png" alt="Avatar" class="tile-avatar" width="80"
-                            height="80">
-                        <div class="bio-content">
-                            <h2>leenzery</h2>
-                            <span class="subtitle">Full-stack Developer</span>
-                            <p>
-                                <span id="age-display">--</span> лет. Студент, энтузиаст, разработчик. Любитель старого
-                                веба и железяк. Пишу всё, что можно написать на C# именно на нём.
-                            </p>
-                        </div>
-                        <div class="tile-label">Профиль</div>
-                    </div>
-                </div>
-            </div>
+                <table class="layout" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td class="col-main">
 
-            <div class="tile-group">
-                <h2 class="group-title">Соцсети</h2>
-                <div class="tile-grid">
-                    <a href="https://t.me/leenzerydev" class="tile tile-single tile-cobalt">
-                        <div class="tile-content">
-                            <div class="tile-icon">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Telegram_logo.svg/960px-Telegram_logo.svg.png"
-                                    alt="Telegram" width="48" height="48">
+                            <div class="section" id="profile">
+                                <h2 class="heading"><span class="heading-accent">&#9632;</span>профиль</h2>
+                                <table class="profile-table" cellpadding="0" cellspacing="0">
+                                    <tr>
+                                        <td class="avatar-cell">
+                                            <img src="https://github.com/leenzerydev.png" alt="leenzery" width="82" height="82" class="avatar">
+                                        </td>
+                                        <td class="bio-cell">
+                                            <div class="role">Full-stack Developer</div>
+                                            <p class="bio-text">
+                                                <span id="age-display">--</span> лет. Студент, энтузиаст, разработчик.
+                                                Любитель старого веба и железяк. Пишу всё, что можно написать на C#,
+                                                именно на нём.
+                                            </p>
+                                            <div class="meta-strip">
+                                                Стек: <strong>C#</strong> / <strong>TypeScript</strong> / <strong>Vue</strong> / <strong>Node.js</strong><br>
+                                                Сейчас у меня: <strong id="clock">--:--</strong> (UTC+5) &middot; <span id="phase">...</span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </div>
-                            <div class="tile-label">Telegram</div>
-                        </div>
-                    </a>
 
-                    <a href="https://openvk.org/leenzerydev" class="tile tile-single tile-blue">
-                        <div class="tile-content">
-                            <div class="tile-icon">
-                                <img src="https://raw.githubusercontent.com/OpenVK/openvk/master/Web/static/img/logo.png"
-                                    alt="OpenVK" width="48" height="48">
-                            </div>
-                            <div class="tile-label">OpenVK</div>
-                        </div>
-                    </a>
-
-                    <a href="https://www.last.fm/user/leenzery" class="tile tile-double tile-lastfm" id="lfm-tile">
-                        <div class="tile-content">
-                            <div class="lfm-info">
-                                <img src="" alt="cover" class="lfm-cover" id="lfm-cover-img" style="display: none;"
-                                    width="50" height="50">
-                                <div class="lfm-text">
-                                    <span class="track-name" id="lfm-track-name">Загрузка...</span><br>
-                                    <span class="artist-name" id="lfm-artist-name">Last.fm</span>
+                            <div class="section" id="github">
+                                <h2 class="heading"><span class="heading-orange">&#9632;</span>github</h2>
+                                <div class="gh-card">
+                                    <table class="gh-header" cellpadding="0" cellspacing="0">
+                                        <tr>
+                                            <td class="gh-kicker" id="gh-kicker">активность</td>
+                                            <td class="gh-time" id="gh-time">@LeenzeryDev</td>
+                                        </tr>
+                                    </table>
+                                    <div class="gh-repo"><a href="https://github.com/leenzerydev" id="gh-card-link">github.com/leenzerydev</a></div>
+                                    <div class="gh-summary" id="gh-summary">Мои репозитории и опенсорс-проекты</div>
+                                    <table class="gh-stats" cellpadding="0" cellspacing="0" id="gh-stats-row" style="display: none;">
+                                        <tr>
+                                            <td width="33%"><span class="gh-stat-num" id="gh-repos">--</span>репо</td>
+                                            <td width="33%"><span class="gh-stat-num" id="gh-stars">--</span>звёзд</td>
+                                            <td width="34%"><span class="gh-stat-num" id="gh-followers">--</span>подписч.</td>
+                                        </tr>
+                                    </table>
                                 </div>
-                                <div class="clear"></div>
                             </div>
-                        </div>
-                        <div class="tile-label">Last.fm</div>
-                        <div class="tile-status" id="lfm-status">Последний трек</div>
-                    </a>
 
-                    <a href="mailto:ly@leenzery.dev" class="tile tile-single tile-mauve">
-                        <div class="tile-content">
-                            <div class="tile-icon">
-                                <img src="https://upload.wikimedia.org/wikipedia/ru/d/db/Windows_Mail_Icon.png"
-                                    alt="Email" width="48" height="48">
+                            <div class="section" id="projects">
+                                <h2 class="heading"><span class="heading-accent">&#9632;</span>проекты</h2>
+                                <table class="list" cellpadding="0" cellspacing="0">
+                                    <tr>
+                                        <td>
+                                            <div class="row row-accent-pink">
+                                                <table class="row-inner" cellpadding="0" cellspacing="0">
+                                                    <tr>
+                                                        <td>
+                                                            <div class="row-title"><a href="https://soullylands.ch">SoullyLands</a></div>
+                                                            <div class="row-desc">soullylands.ch</div>
+                                                        </td>
+                                                        <td class="row-tag"><a href="https://soullylands.ch">открыть &rarr;</a></td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="row row-accent-blue">
+                                                <table class="row-inner" cellpadding="0" cellspacing="0">
+                                                    <tr>
+                                                        <td>
+                                                            <div class="row-title"><a href="https://github.com/OpenVK/openvk/commits?author=LeenzeryDev">OpenVK</a></div>
+                                                            <div class="row-desc">Участие в разработке опенсорс-соцсети</div>
+                                                        </td>
+                                                        <td class="row-tag"><a href="https://github.com/OpenVK/openvk/commits?author=LeenzeryDev">Contributor</a></td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="row row-accent-green">
+                                                <table class="row-inner" cellpadding="0" cellspacing="0">
+                                                    <tr>
+                                                        <td>
+                                                            <div class="row-title"><a href="https://lystudios.github.io/OpenVkNetApi/">OpenVkNetApi</a></div>
+                                                            <div class="row-desc">.NET / C# обёртка для OpenVK API</div>
+                                                        </td>
+                                                        <td class="row-tag"><a href="https://lystudios.github.io/OpenVkNetApi/">документация &rarr;</a></td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="list-last">
+                                        <td>
+                                            <div class="row row-accent-orange">
+                                                <table class="row-inner" cellpadding="0" cellspacing="0">
+                                                    <tr>
+                                                        <td>
+                                                            <div class="row-title"><a href="https://github.com/LeenzeryDev/LearningPlatform">LearningPlatform</a></div>
+                                                            <div class="row-desc">Дипломный проект — LMS (.NET 10, Vue 3, ML.NET)</div>
+                                                        </td>
+                                                        <td class="row-tag"><a href="https://learning.leenzery.dev">демо</a> &middot; <a href="https://github.com/LeenzeryDev/LearningPlatform">github</a></td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </div>
-                            <div class="tile-label">Email</div>
-                        </div>
-                    </a>
-                    <div class="clear"></div>
-                </div>
-            </div>
 
-            <div class="tile-group">
-                <h2 class="group-title">Проекты</h2>
-                <div class="tile-grid">
-                    <a href="https://github.com/leenzerydev" class="tile tile-double tile-steel">
-                        <div class="tile-content">
-                            <div class="tile-icon">
-                                <img src="https://img.icons8.com/color/48/github--v1.png" alt="GitHub" width="48"
-                                    height="48">
+                            <div class="section" id="setup">
+                                <h2 class="heading"><span class="heading-accent">&#9632;</span>железяки</h2>
+                                <table class="list" cellpadding="0" cellspacing="0">
+                                    <tr>
+                                        <td>
+                                            <div class="row row-accent-pink">
+                                                <div class="row-title">Основное</div>
+                                                <div class="row-desc">Surface Laptop Studio (i7-11370H, RTX 3050 Ti 4 ГБ, 32 ГБ LPDDR4x, 1 ТБ NVMe, 14.4&Prime; 2400&times;1600 120 Гц) &middot; Pixel 9 (256 ГБ, зелёный) &middot; ПК (i3-8100, GTX 1050, 16 ГБ, 512 ГБ SSD)</div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="row row-accent-blue">
+                                                <div class="row-title">Периферия</div>
+                                                <div class="row-desc">Surface Headphones 2 &middot; белый геймпад Xbox One</div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="list-last">
+                                        <td>
+                                            <div class="row row-accent-orange">
+                                                <div class="row-title">Ретро и полка</div>
+                                                <div class="row-desc">Lumia 950 &middot; Lumia 640 &middot; Lumia 430 &middot; Pixel 5 &middot; iPhone SE (16 ГБ) &middot; старый iPad</div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </div>
-                            <div class="tile-label">GitHub</div>
-                        </div>
-                        <div class="tile-status">Мои репозитории</div>
-                    </a>
 
-                    <a href="https://soullylands.ch" class="tile tile-single tile-mauve">
-                        <div class="tile-content">
-                            <div class="tile-icon">
-                                <img src="https://soullylands.ch/images/logo.png" alt="SL" width="48" height="48">
+                            <div class="section" id="skills">
+                                <h2 class="heading"><span class="heading-orange">&#9632;</span>навыки</h2>
+                                <table class="skills" cellpadding="0" cellspacing="0">
+                                    <tr>
+                                        <td class="skill-cell skill-csharp">
+                                            <div class="skill-name">C#</div>
+                                            <div class="skill-sub">.net / основной</div>
+                                        </td>
+                                        <td class="skill-gap">&nbsp;</td>
+                                        <td class="skill-cell skill-ts">
+                                            <div class="skill-name">TypeScript</div>
+                                            <div class="skill-sub">web / full-stack</div>
+                                        </td>
+                                        <td class="skill-gap">&nbsp;</td>
+                                        <td class="skill-cell skill-vue">
+                                            <div class="skill-name">Vue</div>
+                                            <div class="skill-sub">frontend</div>
+                                        </td>
+                                        <td class="skill-gap">&nbsp;</td>
+                                        <td class="skill-cell skill-node">
+                                            <div class="skill-name">Node.js</div>
+                                            <div class="skill-sub">backend</div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </div>
-                            <div class="tile-label">SoullyLands</div>
-                        </div>
-                    </a>
 
-                    <a href="https://github.com/OpenVK/openvk/commits?author=LeenzeryDev"
-                        class="tile tile-single tile-blue">
-                        <div class="tile-content">
-                            <div class="tile-icon">
-                                <img src="https://raw.githubusercontent.com/OpenVK/openvk/master/Web/static/img/logo.png"
-                                    alt="OpenVK" width="48" height="48">
+                        </td>
+
+                        <td class="col-gap">&nbsp;</td>
+
+                        <td class="col-side">
+
+                            <div class="section" id="music">
+                                <h2 class="heading"><span class="heading-accent">&#9632;</span>музыка</h2>
+                                <div class="player">
+                                    <div class="cover-wrap" id="lfm-cover-wrap">
+                                        <table class="cover-placeholder" id="lfm-cover-placeholder" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td>
+                                                    &#9835;
+                                                    <div class="cover-sub">no cover</div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div class="status-line" id="lfm-status-line">
+                                        <span id="lfm-status">последний трек</span>
+                                    </div>
+                                    <div class="track-name" id="lfm-track-name">Загрузка...</div>
+                                    <div class="artist-name" id="lfm-artist-name">Last.fm</div>
+                                    <div class="player-foot">
+                                        <a href="https://www.last.fm/user/leenzery">профиль на last.fm &rarr;</a>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="tile-label">OpenVK</div>
-                        </div>
-                        <div class="tile-status">Contributor</div>
-                    </a>
 
-                    <div class="tile tile-single tile-green">
-                        <div class="tile-content">
-                            <div class="tile-label">OpenVkNetApi</div>
-                        </div>
-                        <div class="tile-status">Soon</div>
-                    </div>
-
-                    <div class="tile tile-single tile-steel">
-                        <div class="tile-content">
-                            <div class="tile-label">Velora</div>
-                        </div>
-                        <div class="tile-status">Soon</div>
-                    </div>
-                    <div class="clear"></div>
-                </div>
-            </div>
-
-            <div class="tile-group">
-                <h2 class="group-title">Навыки</h2>
-                <div class="tile-grid">
-                    <div class="tile tile-single tile-mauve">
-                        <div class="tile-content">
-                            <div class="tile-icon">
-                                <img src="https://img.icons8.com/color/48/c-sharp-logo.png" alt="C#" width="48"
-                                    height="48">
+                            <div class="section" id="social">
+                                <h2 class="heading"><span class="heading-orange">&#9632;</span>связь</h2>
+                                <table class="social-list" cellpadding="0" cellspacing="0">
+                                    <tr>
+                                        <td>
+                                            <a href="https://t.me/leenzerydev" class="social-link">
+                                                <span class="social-name">Telegram</span>
+                                                <span class="social-handle">@leenzerydev</span>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <a href="https://openvk.org/leenzerydev" class="social-link">
+                                                <span class="social-name">OpenVK</span>
+                                                <span class="social-handle">openvk.org/leenzerydev</span>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <a href="https://www.last.fm/user/leenzery" class="social-link">
+                                                <span class="social-name">Last.fm</span>
+                                                <span class="social-handle">last.fm/user/leenzery</span>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr class="social-last">
+                                        <td>
+                                            <a href="mailto:ly@leenzery.dev" class="social-link">
+                                                <span class="social-name">Email</span>
+                                                <span class="social-handle">ly@leenzery.dev</span>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </table>
                             </div>
-                            <div class="tile-label">C#</div>
-                        </div>
-                    </div>
 
-                    <div class="tile tile-single tile-blue">
-                        <div class="tile-content">
-                            <div class="tile-icon">
-                                <img src="https://img.icons8.com/color/48/typescript.png" alt="TS" width="48"
-                                    height="48">
+                            <div class="section" id="misc">
+                                <h2 class="heading"><span class="heading-accent">&#9632;</span>всякое</h2>
+                                <div class="misc-box">
+                                    <table class="buttons-table" cellpadding="0" cellspacing="0">
+                                        <tr>
+                                            <td>
+                                                <a href="https://ekyloff.neocities.org/" title="ekyloff">
+                                                    <img src="https://ekyloff.neocities.org/assets/web1/ekyloff.gif" alt="ekyloff" width="88" height="31">
+                                                </a>
+                                            </td>
+                                            <td>
+                                                <a href="https://anybrowser.org/campaign/" title="Viewable With Any Browser">
+                                                    <img src="https://cyber.dabamos.de/88x31/anybrowser3.gif" alt="Any Browser" width="88" height="31">
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <img src="banner-tipa.gif" alt="Leenzery 88x31" width="88" height="31">
+                                            </td>
+                                            <td>&nbsp;</td>
+                                        </tr>
+                                    </table>
+                                    <div class="banner-label">Код моего баннера:</div>
+                                    <textarea class="banner-code" onclick="this.focus(); this.select();" readonly="readonly" rows="3" cols="28">&lt;a href="https://leenzery.dev/" target="_blank"&gt;&lt;img src="https://leenzery.dev/banner-tipa.gif" alt="Leenzery"&gt;&lt;/a&gt;</textarea>
+                                </div>
                             </div>
-                            <div class="tile-label">TypeScript</div>
-                        </div>
-                    </div>
 
-                    <div class="tile tile-single tile-teal">
-                        <div class="tile-content">
-                            <div class="tile-icon">
-                                <img src="https://img.icons8.com/color/48/vue-js.png" alt="Vue" width="48" height="48">
-                            </div>
-                            <div class="tile-label">Vue</div>
-                        </div>
-                    </div>
+                        </td>
+                    </tr>
+                </table>
 
-                    <div class="tile tile-single tile-node">
-                        <div class="tile-content">
-                            <div class="tile-icon">
-                                <img src="https://img.icons8.com/color/48/nodejs.png" alt="Node" width="48" height="48">
-                            </div>
-                            <div class="tile-label">Node.js</div>
-                        </div>
-                    </div>
-                    <div class="clear"></div>
-                </div>
-            </div>
-
-            <div class="tile-group">
-                <h2 class="group-title">Всякое</h2>
-                <div class="tile-grid">
-                    <a href="https://ekyloff.neocities.org/" class="tile tile-single tile-mauve">
-                        <div class="tile-banner-wrapper">
-                            <img src="https://ekyloff.neocities.org/assets/web1/ekyloff.gif" alt="ekyloff" width="88"
-                                height="31">
-                        </div>
-                        <div class="tile-label">ekyloff</div>
-                    </a>
-
-                    <a href="https://anybrowser.org/campaign/" class="tile tile-single tile-teal">
-                        <div class="tile-banner-wrapper">
-                            <img src="https://cyber.dabamos.de/88x31/anybrowser3.gif" alt="Any Browser" width="88"
-                                height="31">
-                        </div>
-                    </a>
-
-                    <div class="tile tile-double tile-green">
-                        <div class="tile-banner-wrapper" style="padding-top: 10px;">
-                            <img src="banner-tipa.gif" alt="My Banner" width="88" height="31" />
-                        </div>
-                        <div class="tile-content">
-                            <div class="tile-label" style="margin-bottom: 5px;">Код баннера:</div>
-                            <textarea onclick="this.focus(); this.select();" readonly
-                                style="width: 270px; height: 50px; font-family: monospace; font-size: 11px; resize: none; overflow: hidden; border: 1px solid #7f9db9; background: #fff; color: #000;">&lt;a href="https://leenzery.dev/" target="_blank"&gt;&lt;img src="https://leenzery.dev/banner-tipa.gif" alt="Leenzery"&gt;&lt;/a&gt;</textarea>
-                        </div>
-                        <div class="clear"></div>
-                    </div>
-                    <div class="clear"></div>
-                </div>
-            </div>
-
-            <div class="clear"></div>
-        </div>
-    </div>
+                <table class="footer" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td>leenzery.dev</td>
+                        <td class="footer-right">
+                            <a href="index.html">современная metro-версия &rarr;</a>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
 
     <script type="text/javascript">
+        function escapeHtml(str) {
+            if (str === null || typeof str === "undefined") return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function setText(el, text) {
+            if (!el) return;
+            el.innerHTML = escapeHtml(text);
+        }
+
         function calculateAge() {
             var birthDate = new Date(2006, 9, 12);
             var today = new Date();
@@ -242,12 +342,91 @@
             return age;
         }
 
-        var ageEl = document.getElementById("age-display");
-        if (ageEl) {
-            ageEl.innerHTML = calculateAge();
+        setText(document.getElementById("age-display"), calculateAge());
+
+        function pad2(n) {
+            return n < 10 ? "0" + n : String(n);
         }
 
-        function getJSON(url, callback) {
+        function updateClock() {
+            var local = new Date(new Date().getTime() + 5 * 3600000);
+            var h = local.getUTCHours();
+            var m = local.getUTCMinutes();
+            var phase = "поздний вечер";
+            if (h >= 1 && h < 8) phase = "скорее всего сплю";
+            else if (h >= 8 && h < 12) phase = "утро";
+            else if (h >= 12 && h < 18) phase = "день";
+            else if (h >= 18 && h < 23) phase = "вечер";
+
+            setText(document.getElementById("clock"), pad2(h) + ":" + pad2(m));
+            setText(document.getElementById("phase"), phase);
+        }
+
+        updateClock();
+        setInterval(updateClock, 10000);
+
+        function parseIsoDate(iso) {
+            if (!iso) return NaN;
+            var m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(Z|([+-])(\d{2}):?(\d{2}))?$/);
+            if (!m) return Date.parse(iso);
+            var utc = Date.UTC(
+                parseInt(m[1], 10),
+                parseInt(m[2], 10) - 1,
+                parseInt(m[3], 10),
+                parseInt(m[4], 10),
+                parseInt(m[5], 10),
+                parseInt(m[6], 10)
+            );
+            if (m[8]) {
+                var offsetMin = parseInt(m[9], 10) * 60 + parseInt(m[10], 10);
+                if (m[8] === "+") utc -= offsetMin * 60000;
+                else utc += offsetMin * 60000;
+            }
+            return utc;
+        }
+
+        function formatRelativeTime(iso) {
+            var ts = parseIsoDate(iso);
+            if (isNaN(ts)) return "";
+            var diffSec = Math.floor((new Date().getTime() - ts) / 1000);
+            if (diffSec < 0) diffSec = 0;
+            if (diffSec < 60) return "только что";
+            var diffMin = Math.floor(diffSec / 60);
+            if (diffMin < 60) return diffMin + " мин назад";
+            var diffHour = Math.floor(diffMin / 60);
+            if (diffHour < 24) return diffHour + " ч назад";
+            var diffDay = Math.floor(diffHour / 24);
+            if (diffDay < 30) return diffDay + " дн. назад";
+            var d = new Date(ts);
+            var months = ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+            return d.getDate() + " " + months[d.getMonth()] + ".";
+        }
+
+        function parseJSON(text) {
+            try {
+                if (window.JSON && window.JSON.parse) {
+                    return JSON.parse(text);
+                }
+                return eval("(" + text + ")");
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function getJSONViaXHR(url, callback) {
+            if (window.XDomainRequest) {
+                try {
+                    var xdr = new XDomainRequest();
+                    xdr.onload = function () {
+                        var data = parseJSON(xdr.responseText);
+                        if (data) callback(data);
+                    };
+                    xdr.open("GET", url);
+                    xdr.send();
+                    return;
+                } catch (e0) { }
+            }
+
             var xhr = null;
             if (window.XMLHttpRequest) {
                 xhr = new XMLHttpRequest();
@@ -257,63 +436,184 @@
                 } catch (e) {
                     try {
                         xhr = new ActiveXObject("Microsoft.XMLHTTP");
-                    } catch (e) { }
+                    } catch (e2) { }
                 }
             }
             if (!xhr) return;
 
             xhr.onreadystatechange = function () {
-                if (xhr.readyState === 4) {
-                    if (xhr.status === 200) {
-                        var data = null;
-                        try {
-                            if (window.JSON && window.JSON.parse) {
-                                data = JSON.parse(xhr.responseText);
-                            } else {
-                                data = eval("(" + xhr.responseText + ")");
-                            }
-                        } catch (e) { }
-                        if (data) callback(data);
-                    }
+                if (xhr.readyState === 4 && xhr.status === 200) {
+                    var data = parseJSON(xhr.responseText);
+                    if (data) callback(data);
                 }
             };
-            xhr.open("GET", url, true);
-            xhr.send(null);
+            try {
+                xhr.open("GET", url, true);
+                xhr.send(null);
+            } catch (e3) { }
         }
 
-        var PROXY_URL = "https://leenzery-dev.vercel.app/api/last-track";
+        var jsonpSeq = 0;
+
+        function getJSON(url, callback) {
+            jsonpSeq++;
+            var cbName = "__jsonpCb" + jsonpSeq;
+            var done = false;
+            var script = document.createElement("script");
+            var timer = null;
+
+            function cleanup() {
+                if (timer) {
+                    clearTimeout(timer);
+                    timer = null;
+                }
+                try {
+                    delete window[cbName];
+                } catch (e) {
+                    window[cbName] = undefined;
+                }
+                if (script && script.parentNode) {
+                    script.parentNode.removeChild(script);
+                }
+            }
+
+            window[cbName] = function (data) {
+                if (done) return;
+                done = true;
+                cleanup();
+                if (data) callback(data);
+            };
+
+            timer = setTimeout(function () {
+                if (done) return;
+                done = true;
+                cleanup();
+                getJSONViaXHR(url, callback);
+            }, 1800);
+
+            var sep = url.indexOf("?") === -1 ? "?" : "&";
+            script.type = "text/javascript";
+            script.src = url + sep + "callback=" + cbName + "&_=" + new Date().getTime();
+            var head = document.getElementsByTagName("head")[0] || document.body;
+            head.appendChild(script);
+        }
+
+        var TRACK_PROXY_URL = "https://leenzery-dev.vercel.app/api/last-track";
+        var GH_PROXY_URL = "https://leenzery-dev.vercel.app/api/github";
+        var currentCoverUrl = "";
+
+        function setCoverImage(imageUrl) {
+            var elWrap = document.getElementById("lfm-cover-wrap");
+            var elPlaceholder = document.getElementById("lfm-cover-placeholder");
+            var elCover = document.getElementById("lfm-cover-img");
+
+            if (!imageUrl || imageUrl === "") {
+                currentCoverUrl = "";
+                if (elCover) elCover.style.display = "none";
+                if (elPlaceholder) elPlaceholder.style.display = "";
+                return;
+            }
+
+            if (imageUrl === currentCoverUrl && elCover && elCover.style.display === "block") {
+                return;
+            }
+            currentCoverUrl = imageUrl;
+
+            if (!elCover && elWrap) {
+                elCover = document.createElement("img");
+                elCover.id = "lfm-cover-img";
+                elCover.className = "cover-img";
+                elCover.alt = "cover";
+                elCover.width = 228;
+                elCover.height = 228;
+                elWrap.appendChild(elCover);
+            }
+            if (!elCover) return;
+
+            elCover.onload = function () {
+                if (currentCoverUrl !== imageUrl) return;
+                elCover.style.display = "block";
+                if (elPlaceholder) elPlaceholder.style.display = "none";
+            };
+            elCover.onerror = function () {
+                elCover.style.display = "none";
+                if (elPlaceholder) elPlaceholder.style.display = "";
+            };
+            elCover.src = imageUrl;
+        }
 
         function updateLastFM() {
-            getJSON(PROXY_URL, function (track) {
+            getJSON(TRACK_PROXY_URL, function (track) {
                 if (track && !track.error) {
                     var elName = document.getElementById("lfm-track-name");
                     var elArtist = document.getElementById("lfm-artist-name");
-                    var elCover = document.getElementById("lfm-cover-img");
                     var elStatus = document.getElementById("lfm-status");
+                    var elStatusLine = document.getElementById("lfm-status-line");
 
-                    if (elName) elName.innerHTML = track.name;
-                    if (elArtist) elArtist.innerHTML = track.artist;
-
-                    if (elCover) {
-                        if (track.image && track.image !== "") {
-                            elCover.src = track.image;
-                            elCover.style.display = "block";
-                        } else {
-                            elCover.style.display = "none";
-                        }
-                    }
+                    setText(elName, track.name);
+                    setText(elArtist, track.artist);
+                    setCoverImage(track.image);
 
                     if (elStatus) {
-                        elStatus.innerHTML = track.nowplaying ? "Слушаю сейчас" : "Последний трек";
+                        setText(elStatus, track.nowplaying ? "\u2022 слушаю сейчас" : "последний трек");
                     }
+                    if (elStatusLine) {
+                        elStatusLine.className = track.nowplaying
+                            ? "status-line status-live"
+                            : "status-line";
+                    }
+                }
+            });
+        }
+
+        function getGhKicker(type) {
+            if (type === "commit") return "последний коммит";
+            if (type === "release") return "последний релиз";
+            if (type === "pr") return "pull request";
+            if (type === "create") return "новая активность";
+            if (type === "issue") return "issue";
+            return "активность";
+        }
+
+        function updateGitHub() {
+            getJSON(GH_PROXY_URL, function (data) {
+                if (!data || data.error) return;
+
+                var elKicker = document.getElementById("gh-kicker");
+                var elTime = document.getElementById("gh-time");
+                var elRepoLink = document.getElementById("gh-card-link");
+                var elSummary = document.getElementById("gh-summary");
+                var elStatsRow = document.getElementById("gh-stats-row");
+                var elRepos = document.getElementById("gh-repos");
+                var elStars = document.getElementById("gh-stars");
+                var elFollowers = document.getElementById("gh-followers");
+
+                if (data.activity && data.activity.repo) {
+                    setText(elKicker, getGhKicker(data.activity.type));
+                    setText(elRepoLink, data.activity.repo);
+                    if (elRepoLink && data.activity.url) {
+                        elRepoLink.href = data.activity.url;
+                    }
+                    setText(elSummary, data.activity.summary || "");
+                    var rel = formatRelativeTime(data.activity.date);
+                    if (rel) setText(elTime, rel);
+                }
+
+                if (data.repos !== null && data.stars !== null && data.followers !== null) {
+                    setText(elRepos, data.repos);
+                    setText(elStars, data.stars);
+                    setText(elFollowers, data.followers);
+                    if (elStatsRow) elStatsRow.style.display = "";
                 }
             });
         }
 
         updateLastFM();
         setInterval(updateLastFM, 30000);
-    </script>
 
+        updateGitHub();
+        setInterval(updateGitHub, 300000);
+    </script>
 </body>
 
 </html>
