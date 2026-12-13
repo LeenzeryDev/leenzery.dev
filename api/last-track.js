@@ -1,6 +1,26 @@
 const LB_USER = process.env.LB_USER || "leenzery";
 const LB_BASE = "https://api.listenbrainz.org/1";
 const USER_AGENT = "leenzery.dev/1.0 (https://leenzery.dev)";
+const JSONP_CB_RE = /^[a-zA-Z_$][a-zA-Z0-9_$.]{0,63}$/;
+
+function getJsonpCallback(req) {
+  const raw = req?.query?.callback;
+  const cb = Array.isArray(raw) ? raw[0] : raw;
+  return typeof cb === "string" && JSONP_CB_RE.test(cb) ? cb : "";
+}
+
+function sendJsonOrJsonp(req, res, statusCode, payload) {
+  const cb = getJsonpCallback(req);
+  if (cb) {
+    const safeJson = JSON.stringify(payload)
+      .replace(/\u2028/g, "\\u2028")
+      .replace(/\u2029/g, "\\u2029");
+    res.setHeader("Content-Type", "application/javascript; charset=utf-8");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    return res.status(200).send(`/**/${cb}(${safeJson});`);
+  }
+  return res.status(statusCode).json(payload);
+}
 
 async function fetchJson(url, timeoutMs = 4000) {
   const response = await fetch(url, {
@@ -39,7 +59,6 @@ function getSpotifyUrl(info) {
 }
 
 async function resolveCoverImage(meta) {
-  // 1. Spotify oEmbed — точная обложка трека/альбома, если скроббл пришёл из Spotify
   const spotifyUrl = getSpotifyUrl(meta.additional_info);
   if (spotifyUrl) {
     try {
@@ -55,7 +74,6 @@ async function resolveCoverImage(meta) {
     }
   }
 
-  // 2. Cover Art Archive по mbid_mapping из ListenBrainz
   const mbid = meta.mbid_mapping;
   if (mbid?.caa_release_mbid && mbid?.caa_id) {
     return `https://coverartarchive.org/release/${encodeURIComponent(mbid.caa_release_mbid)}/${encodeURIComponent(String(mbid.caa_id))}-250.jpg`;
@@ -64,7 +82,6 @@ async function resolveCoverImage(meta) {
   const query = [meta.artist_name, meta.track_name].filter(Boolean).join(" ").trim();
   if (!query) return "";
 
-  // 3. Fallback: публичный iTunes Search API (без ключа)
   try {
     const itunes = await fetchJson(
       `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=1`,
@@ -78,7 +95,6 @@ async function resolveCoverImage(meta) {
     console.error("iTunes Cover Fallback Error:", e.message);
   }
 
-  // 4. Fallback: публичный Deezer API (без ключа)
   try {
     const deezer = await fetchJson(
       `https://api.deezer.com/search?q=${encodeURIComponent(query)}&limit=1`,
@@ -120,7 +136,7 @@ export default async function handler(req, res) {
       listensResult.status === "rejected"
     ) {
       res.setHeader("Cache-Control", "no-store");
-      return res.status(502).json({
+      return sendJsonOrJsonp(req, res, 502, {
         error:
           listensResult.reason?.message ||
           playingNowResult.reason?.message ||
@@ -146,7 +162,7 @@ export default async function handler(req, res) {
 
     if (!meta || (!meta.track_name && !meta.artist_name)) {
       res.setHeader("Cache-Control", "no-store");
-      return res.status(404).json({ error: "No tracks found" });
+      return sendJsonOrJsonp(req, res, 404, { error: "No tracks found" });
     }
 
     const image = await resolveCoverImage(meta);
@@ -156,7 +172,7 @@ export default async function handler(req, res) {
       "public, max-age=0, s-maxage=15, stale-while-revalidate=30",
     );
 
-    return res.status(200).json({
+    return sendJsonOrJsonp(req, res, 200, {
       name: meta.track_name || "",
       artist: meta.artist_name || "",
       image,
@@ -164,6 +180,6 @@ export default async function handler(req, res) {
     });
   } catch (e) {
     res.setHeader("Cache-Control", "no-store");
-    return res.status(500).json({ error: e.message });
+    return sendJsonOrJsonp(req, res, 500, { error: e.message });
   }
 }
